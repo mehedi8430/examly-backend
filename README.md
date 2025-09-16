@@ -35,3 +35,5 @@ bun run start:prod
 ```
 
 This project was created using `bun init` in bun v1.2.21. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.
+
+render url: https://examly-backend-1ya2.onrender.com
