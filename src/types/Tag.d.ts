@@ -1,0 +1,7 @@
+import { Document } from 'mongoose';
+
+export interface ITag extends Document {
+  title: string;
+  status: boolean;
+  details?: string;
+}
