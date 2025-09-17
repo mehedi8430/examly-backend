@@ -8,8 +8,8 @@
 
 ## Admin Public
 
--   POST `/admin/create` → AdminController.create
--   POST `/admin/login` → AdminAuthController.login
+-   POST `/admin/auth/register` → AdminController.create
+-   POST `/admin/auth/login` → AdminAuthController.login
 -   POST `/admin/image/upload` → GalleryController.upload
 -   PUT `/admin/image/update/:id` → GalleryController.update
 -   DELETE `/admin/image/delete/:id` → GalleryController.delete
