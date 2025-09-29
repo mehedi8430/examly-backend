@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
 import { sendError } from '@/utils/apiResponse';
-import User from '@/models/User';
+import { Admin } from '@/models';
 
 export const protect = async (
   req: Request,
@@ -24,7 +24,7 @@ export const protect = async (
     }
 
     const decoded = jwt.verify(token, process.env.JWT_SECRET as string) as any;
-    const user = await User.findById(decoded.id);
+    const user = await Admin.findById(decoded.id);
 
     if (!user) {
       sendError(res, 401, 'Token is not valid');

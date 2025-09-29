@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { body } from 'express-validator';
-import { register, login, getProfile } from '@/controllers/authController';
+import { register, login, getProfile } from '@/controllers/v1/admin/auth/authController';
 import { protect } from '@/middleware/auth';
 import { validate } from '@/middleware/validation';
 

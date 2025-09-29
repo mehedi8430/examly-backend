@@ -1,4 +1,5 @@
-import { login, register } from "@/controllers/authController";
+import { getProfile, login, register } from "@/controllers/v1/admin/auth/authController";
+import { protect } from "@/middleware/auth";
 import { validate } from "@/middleware/validation";
 import { Router } from "express";
 import { body } from "express-validator";
@@ -27,5 +28,7 @@ adminAuthRoutes.post(
   validate,
   login
 );
+
+adminAuthRoutes.get('/profile', protect, getProfile);
 
 export default adminAuthRoutes;

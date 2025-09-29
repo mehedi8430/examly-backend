@@ -32,7 +32,7 @@ export const register = catchAsync(async (req: Request, res: Response) => {
   const user = await Admin.create({
     name,
     email,
-    passwordHash: password,
+    password,
   });
 
   sendResponse(res, 201, true, 'User registered successfully', {
@@ -48,9 +48,9 @@ export const register = catchAsync(async (req: Request, res: Response) => {
 export const login = catchAsync(async (req: Request, res: Response) => {
   const { email, password } = req.body;
 
-  const user = await Admin.findOne({ email }).select('+passwordHash');
+  const user = await Admin.findOne({ email }).select('+password');
 
- if (!user || !user.activeStatus || !(await bcrypt.compare(password, user.passwordHash))) {
+ if (!user || !user.activeStatus || !(await bcrypt.compare(password, user.password))) {
     sendError(res, 401, 'Invalid credentials');
     return;
   }

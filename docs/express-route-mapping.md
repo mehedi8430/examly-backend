@@ -19,7 +19,7 @@
 ## Admin Protected (authJWT + requireRole('admin'))
 
 -   Profile/Session
-    -   GET `/admin/profile` → AdminProfileController.getProfile
+    -   GET `/admin/auth/profile` → AdminProfileController.getProfile
     -   POST `/admin/logout` → AdminAuthController.logout
 -   Admins (self-management)
     -   GET `/admin/admins` → AdminCrudController.list

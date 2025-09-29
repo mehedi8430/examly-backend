@@ -1,9 +1,10 @@
 import { Schema, model, Document } from 'mongoose';
+import bcrypt from 'bcryptjs';
 
 export interface IAdmin extends Document {
   name: string;
   email: string;
-  passwordHash: string;
+  password: string;
   activeStatus: boolean;
   roles: string[];
   permissions: string[];
@@ -20,7 +21,7 @@ const adminSchema = new Schema<IAdmin>(
       required: true,
       unique: true,
     },
-    passwordHash: {
+    password: {
       type: String,
       required: true,
     },
@@ -43,6 +44,15 @@ const adminSchema = new Schema<IAdmin>(
     timestamps: true,
   },
 );
+
+// Hash password before saving
+adminSchema.pre('save', async function (next) {
+  if (!this.isModified('password')) return next();
+
+  const saltRounds = parseInt(process.env.BCRYPT_SALT_ROUNDS || '12');
+  this.password = await bcrypt.hash(this.password, saltRounds);
+  next();
+});
 
 adminSchema.index({ email: 1 }, { unique: true });
 adminSchema.index({ roles: 1 });
