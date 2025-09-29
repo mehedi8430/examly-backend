@@ -1,9 +1,11 @@
 import { Router } from "express";
-import adminAuthRoutes from "./adminAuthRoutes";
+import adminAuthRoutes from "./adminPublicRoutes/adminAuthRoutes";
+import adminPublicRoutes from "./adminPublicRoutes";
 
 const adminRoutes = Router();
 
 adminRoutes.use('/auth', adminAuthRoutes);
+adminRoutes.use('/', adminPublicRoutes);
 
 // admin Health check
 adminRoutes.get('/check', (req, res) => {

@@ -27,8 +27,8 @@
 
 ### Admin
 
--   POST `/api/v1/admin/create` → create admin (protected or bootstrap flow)
--   POST `/api/v1/admin/login` → returns `{ accessToken, refreshToken? }`
+-   POST `/api/v1/admin/auth/register` → create admin (protected or bootstrap flow)
+-   POST `/api/v1/admin/auth/login` → returns `{ accessToken, refreshToken? }`
 -   POST `/api/v1/admin/logout` → revoke refresh token (and access optionally)
 -   GET `/api/v1/admin/profile` → returns admin profile
 
