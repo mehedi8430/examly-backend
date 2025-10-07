@@ -8,8 +8,8 @@
 
 ## Admin Public
 
--   POST `/admin/auth/register` → AdminController.create
--   POST `/admin/auth/login` → AdminAuthController.login
+-   POST `/admin/auth/register` → AdminController.create - `done`
+-   POST `/admin/auth/login` → AdminAuthController.login - `done`
 -   POST `/admin/image/upload` → GalleryController.upload
 -   PUT `/admin/image/update/:id` → GalleryController.update
 -   DELETE `/admin/image/delete/:id` → GalleryController.delete
@@ -19,8 +19,8 @@
 ## Admin Protected (authJWT + requireRole('admin'))
 
 -   Profile/Session
-    -   GET `/admin/auth/profile` → AdminProfileController.getProfile
-    -   POST `/admin/logout` → AdminAuthController.logout
+    -   GET `/admin/auth/profile` → AdminProfileController.getProfile - `done`
+    -   POST `/admin/auth/logout` → AdminAuthController.logout - `done`
 -   Admins (self-management)
     -   GET `/admin/admins` → AdminCrudController.list
     -   GET `/admin/admins/:id` → AdminCrudController.get

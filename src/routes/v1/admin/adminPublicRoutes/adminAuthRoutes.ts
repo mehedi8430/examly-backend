@@ -1,4 +1,4 @@
-import { getProfile, login, register } from "@/controllers/v1/admin/auth/authController";
+import { getProfile, login, logout, register } from "@/controllers/v1/admin/auth/authController";
 import { protect } from "@/middleware/auth";
 import { validate } from "@/middleware/validation";
 import { Router } from "express";
@@ -6,6 +6,7 @@ import { body } from "express-validator";
 
 const adminAuthRoutes = Router();
 
+// register route
 adminAuthRoutes.post(
   '/register',
   [
@@ -19,6 +20,7 @@ adminAuthRoutes.post(
   register
 );
 
+// login route
 adminAuthRoutes.post(
   '/login',
   [
@@ -29,6 +31,9 @@ adminAuthRoutes.post(
   login
 );
 
+// logout route
+adminAuthRoutes.post('/logout', protect, logout);
+// get user profile
 adminAuthRoutes.get('/profile', protect, getProfile);
 
 export default adminAuthRoutes;

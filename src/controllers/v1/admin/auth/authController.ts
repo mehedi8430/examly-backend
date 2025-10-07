@@ -5,6 +5,7 @@ import { Request, Response } from 'express';
 import jwt, { SignOptions } from 'jsonwebtoken';
 import bcrypt from 'bcryptjs';
 
+// Generate JWT
 const generateToken = (id: string): string => {
   const secret = process.env.JWT_SECRET;
   if (!secret) {
@@ -19,6 +20,7 @@ const generateToken = (id: string): string => {
   return jwt.sign({ id }, secret, { expiresIn });
 };
 
+// Register Controller
 export const register = catchAsync(async (req: Request, res: Response) => {
   const { name, email, password } = req.body;
 
@@ -45,6 +47,7 @@ export const register = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
+// Login Controller
 export const login = catchAsync(async (req: Request, res: Response) => {
   const { email, password } = req.body;
 
@@ -68,6 +71,12 @@ export const login = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
+// Logout Controller
+export const logout = catchAsync(async (req: Request, res: Response) => {
+  sendResponse(res, 200, true, 'Logout successful');
+});
+
+// Get Profile Controller
 export const getProfile = catchAsync(async (req: Request, res: Response) => {
   const user = await Admin.findById(req.user?.id);
 
