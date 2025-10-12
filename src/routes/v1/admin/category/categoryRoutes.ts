@@ -11,14 +11,15 @@ import {
   updateCategoryItem,
   deleteCategoryItem,
 } from '@/controllers/v1/admin/category/categoryController';
+import { protect } from '@/middleware/auth';
 
 const router = Router();
 
-router.post('/', createCategory);
-router.get('/', getCategories);
-router.get('/:id', getCategoryById);
-router.put('/:id', updateCategory);
-router.delete('/:id', deleteCategory);
+router.post('/', protect, createCategory);
+router.get('/', protect, getCategories);
+router.get('/:id', protect, getCategoryById);
+router.put('/:id', protect, updateCategory);
+router.delete('/:id', protect, deleteCategory);
 
 router.post('/:id/items', addCategoryItem);
 router.get('/:id/items', getCategoryItems);

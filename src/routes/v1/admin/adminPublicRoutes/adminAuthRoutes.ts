@@ -33,6 +33,7 @@ adminAuthRoutes.post(
 
 // logout route
 adminAuthRoutes.post('/logout', protect, logout);
+
 // get user profile
 adminAuthRoutes.get('/profile', protect, getProfile);
 

@@ -20,7 +20,10 @@ export const protect = async (
       return;
     }
 
+    console.log({token})
+
     const decoded = jwt.verify(token, process.env.JWT_SECRET as string) as any;
+    console.log({decoded})
     const user = await Admin.findById(decoded.id);
 
     if (!user) {
@@ -30,8 +33,9 @@ export const protect = async (
 
     req.user = decoded;
     next();
-  } catch (error) {
-    sendError(res, 401, 'Token is not valid');
+  } catch (error: any) {
+    console.log(error)
+    sendError(res, 401, error.message);
   }
 };
 

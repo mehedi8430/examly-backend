@@ -4,6 +4,7 @@ import { Request, Response } from 'express';
 
 export const createCategory = catchAsync(
   async (req: Request, res: Response): Promise<void> => {
+    console.log(req.body);
     const { name, type } = req.body;
     const newCategory = new Category({ name, type });
     await newCategory.save();

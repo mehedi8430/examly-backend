@@ -1,5 +1,5 @@
 import { ICategoryItem } from '@/types';
-import { Schema, model, Document } from 'mongoose';
+import { Schema, model } from 'mongoose';
 
 const categoryItemSchema = new Schema<ICategoryItem>({
   name: {
