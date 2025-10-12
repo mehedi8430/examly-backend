@@ -27,6 +27,10 @@
 -   Fields: `name`
 -   Indexes: `name_1 (unique)`
 
+## categories
+
+- Fields: `title`, `status`, `details?`
+
 ## sections / exam_types / exam_sub_types / groups / levels / subjects / lessons / topics / sub_topics / years
 
 -   Fields: `title|name`, `details?`, `image?`, `status` and FKs as references (e.g., `sectionId` in exam_types)

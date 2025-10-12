@@ -43,3 +43,5 @@ export * from './Examination.d';
 export * from './StudentPayment.d';
 export * from './ExamQuotaSubscription.d';
 export * from './Gallery.d';
+export * from './Category.d';
+export * from './CategoryItem.d';

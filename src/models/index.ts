@@ -24,3 +24,5 @@ export { default as Answer } from './Answer.model';
 export { default as StudentPayment } from './StudentPayment.model';
 export { default as ExamQuotaSubscription } from './ExamQuotaSubscription.model';
 export { default as Gallery } from './Gallery.model';
+export { default as Category } from './Category.model';
+export { default as CategoryItem } from './CategoryItem.model';
